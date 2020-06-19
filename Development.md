@@ -129,7 +129,7 @@ Before submit your pull request, please follow these guidelines:
 ```
 git checkout -b my-branch develop
 ```
-* Make code changes in your branch **with tests** following [code style and convention](https://github.com/splunk/splunk-cloud-sdk-js/wiki/Development#code-styling-and-conventions)
+* Make code changes in your branch **with tests** following [code style and convention](./wiki/Development#code-styling-and-conventions)
 * Check if you have any lint error
 ```
 yarn run tslint
