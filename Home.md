@@ -1,1 +1,1 @@
-Welcome to the ssc-client-js wiki!
+Welcome to the splunk-cloud-sdk-js wiki!
