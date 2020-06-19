@@ -60,15 +60,6 @@ make test_unit
         - From the root of the repository
         - `yarn`
 
-## Testing
-
-- Standard SCS Test Commands:
-  - `make test` runs standard tests
-  - `make test_unit` runs unit tests
-  - `make test_integration` runs integration tests
-  - `make test_specific` describes how to run a specific test for debugging purposes
-  - `make token` creates a token
-
 ## Git Commit Conventions
 We have a set of conventions on how git commit messages should be formatted. Specifically, we've decided to follow [conventional commits](https://www.conventionalcommits.org/) to make project commit history more readable and generate changelog automatically.
 
