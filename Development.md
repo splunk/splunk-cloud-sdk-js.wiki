@@ -1,4 +1,27 @@
-# Code Styling and Conventions
+# Quickstart Guide
+
+## Requirements
+
+- Homebrew
+
+## Setup
+
+```
+brew install nodenv # and set up your environment
+nodenv install 13.8.0
+brew install yarn
+yarn
+```
+
+## Run Unit Tests
+
+```
+make test_unit
+```
+
+# Internal Contribution Guide
+
+## Code Styling and Conventions
 - Auto-formatters and Linters
     - [eslint Documentation](https://eslint.org/)
         - See [.eslintrc](.eslintrc.js)
@@ -8,9 +31,9 @@
     - [JSDoc Documentation](http://usejsdoc.org/)
         - See [jsdoc.json](jsdoc.json)
 
-# Configurations
-## Development Environment
-### OSX
+## Configurations
+### Development Environment
+#### OSX
 - Install Homebrew
     - [Homebrew installation documentation](https://brew.sh/)
     - Command(s)
@@ -29,24 +52,29 @@
     - [Docker for Mac installation documentation](https://docs.docker.com/docker-for-mac/install/)
     - Command(s)
         - See 'Docker for Mac installation documentation'
-- Install Codeship's JET CLI
-    - [Codeship JET CLI installation documentation](https://documentation.codeship.com/pro/jet-cli/installation/)
-    - Command(s)
-        - `brew cask install codeship/taps/jet`
 
-## Repository Environment
-### OSX
+### Repository Environment
+#### OSX
 - Install JavaScript dependencies
     - Command(s)
         - From the root of the repository
         - `yarn`
 
-# Git Commit Conventions
+## Testing
+
+- Standard SCS Test Commands:
+  - `make test` runs standard tests
+  - `make test_unit` runs unit tests
+  - `make test_integration` runs integration tests
+  - `make test_specific` describes how to run a specific test for debugging purposes
+  - `make token` creates a token
+
+## Git Commit Conventions
 We have a set of conventions on how git commit messages should be formatted. Specifically, we've decided to follow [conventional commits](https://www.conventionalcommits.org/) to make project commit history more readable and generate changelog automatically.
 
 The commit message formatting can be enforced by using a CLI wizard ([Commitizen](https://github.com/commitizen/cz-cli)). After staging your changes, run `yarn run commit` and follow the prompt to finish formatting your commit messages.
 
-## Commit Message Format
+### Commit Message Format
 Each commit message should follow the format described below:
 ```
 <type>(<scope>): <subject>
@@ -56,7 +84,7 @@ Each commit message should follow the format described below:
 <footer>
 ```
 
-## Pre-defined Types
+### Pre-defined Types
 Type must be one of the following:
 * feat: A new feature
 * fix: A bug fix
@@ -69,7 +97,7 @@ Type must be one of the following:
 * ci: A code change in CI pipeline
 * revert: Revert to a commit
 
-## Scope
+### Scope
 Scopes are broken down at service level and  must be one of the following:
 * action
 * auth
@@ -84,20 +112,19 @@ Scopes are broken down at service level and  must be one of the following:
 
 Note: scope is optional, use `*` if your changes do not apply to any of the scopes above. `*` can also be used when your changes affect more than one scope.
 
-## Subject
+### Subject
 The subject is a short description of the change:
 * Start the sentence with present tense: "Add", not "added" nor "adds"
 * Don't capitalize first letter
 * Don't put any references to JIRA tickets, Github issue number in subject
 
-## Body
+### Body
 Same rule as subject. The body should contain more detailed descriptions of the code changes.
 
 
-# Pull Request Submission
+## Pull Request Submission
 Before submit your pull request, please follow these guidelines:
 
-* Configure your [development environment](https://github.com/splunk/splunk-cloud-sdk-js/wiki/Development#development-environment)
 * Create a new git branch
 ```
 git checkout -b my-branch develop
@@ -122,29 +149,3 @@ git push origin my-branch
 git checkout develop
 git pull develop
 ```
-
-# Testing
-## Test Coverage
-The SDK team has decided to use stubby as a functional testing resource in lieu of making redundant unit tests.
-
-## Local Testing
-### Local With - Ad-Hoc Functional Testing
-To create a local stubby environment for testing
-
-- `yarn start:stubserver`
-    - This spins up a local stubby server
-- `yarn test`
-    - This will run the tests
-- `yarn stop:stubserver`
-    - This will terminate the stubby server
-
-### Local Testing - Run the Full Suite of Tests
-
-- Go to `https://app.codeship.com/projects/283657/configure`
-- Download AES key from the codeship project 
-    - Save it as `codeship.aes`
-- Place the AES key in the root directory
-- From the root directory enter `jet steps`
-
-# Documentation
-Enter the command `yarn apidocs` to automatically generate the documentation.
